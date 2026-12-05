@@ -5,7 +5,7 @@ import { GODS } from './content.js';
 import { AbhishekamRig, STAGES } from './abhishekam-rig.js';
 import { getTargetSrc } from './targets.js';
 import { audioCtx } from './audio.js';
-import { startScanTips, $, setStatus, toast, addLights, openViewer } from './ui.js';
+import { openedFromQR, soundOnFirstTap, startScanTips, $, setStatus, toast, addLights, openViewer } from './ui.js';
 
 const TARGET = { name: 'gods', version: '1', images: GODS.map((g) => g.image) };
 const loader = new THREE.TextureLoader();
@@ -105,10 +105,13 @@ async function startAR() {
 // ---------------------------------------------------------------- buttons
 function unlockAudio() {
   audioCtx();
-  voice.src = GODS[0].audio;
+  if (!voice.src) voice.src = GODS[0].audio;
   voice.play().then(() => voice.pause()).catch(() => {});
 }
-$('#start').onclick = () => { unlockAudio(); startAR().catch((e) => { console.error(e); setStatus(''); toast(String(e.message || e), 5000); $('#intro').hidden = false; }); };
+const launch = () => startAR().catch((e) => { console.error(e); setStatus(''); toast(String(e.message || e), 5000); $('#intro').hidden = false; });
+$('#start').onclick = () => { unlockAudio(); launch(); };
+// Printed QR → camera opens straight away, so the same pointing lands on the photo (one scan, no Start button).
+if (openedFromQR) { soundOnFirstTap(unlockAudio); launch(); }
 $('#again').onclick = () => { $('#done-card').hidden = true; active?.restart(); };
 $('#skip').onclick = () => active?.skipToBlessing();
 $('#mute').onclick = () => {

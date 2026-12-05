@@ -17,7 +17,7 @@ All paintings are by Raja Ravi Varma or the Ravi Varma Press. They are **public 
 
 ## How "no app" + "offline app" works
 
-1. **Link mode:** the customer scans the QR and the page opens in the phone browser. They tap Start, allow the camera, and point at the picture.
+1. **Link mode (one scan):** the customer scans the QR and the page opens with the camera already on (the printed links end in `?scan`). The phone is already pointing at the card, so the picture comes alive straight away. One tap anywhere turns on sound, because phones block sound until the user taps.
 2. **App mode:** on the home page they tap **Install app** (Android) or Share → Add to Home Screen (iPhone), then **Save for offline**, about 55 MB. After that everything works without internet. A service worker stores the pages, 3D engine, scan data, videos and audio on the phone.
 
 ## Run locally
@@ -35,7 +35,7 @@ Upload the `public/` folder to any HTTPS static host, such as GitHub Pages, Netl
 python tools/build_print.py --base https://YOUR-DOMAIN
 ```
 
-The current PDFs point at `https://192.168.29.201:8443`, which only works on the home Wi-Fi while `npm start` is running.
+Live now at **https://vamshikrishna-1234.github.io/magic-ar/** (the `gh-pages` branch holds the contents of `public/`). The current PDFs point there. One-page sheet for a single God: `python tools/build_one_page.py lakshmi`.
 
 ## Rebuilding content
 

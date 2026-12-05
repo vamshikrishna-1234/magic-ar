@@ -239,16 +239,16 @@ def storybook(stories, url):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="https://192.168.29.201:8443", help="public https address of the app")
+    ap.add_argument("--base", default="https://vamshikrishna-1234.github.io/magic-ar", help="public https address of the app")
     a = ap.parse_args()
     base = a.base.rstrip("/")
     os.makedirs(OUT, exist_ok=True)
     data = json.load(open(os.path.join(ROOT, "content", "stories.json"), encoding="utf-8"))
-    god_cards(data["gods"], f"{base}/abhishekam.html")
-    god_album(data["gods"], f"{base}/abhishekam.html")
-    storybook(data["stories"], f"{base}/story.html")
+    god_cards(data["gods"], f"{base}/abhishekam.html?scan")
+    god_album(data["gods"], f"{base}/abhishekam.html?scan")
+    storybook(data["stories"], f"{base}/story.html?scan")
     open(os.path.join(OUT, "QR_LINKS.txt"), "w").write(
-        f"QR codes in these PDFs point to:\n  God cards / album: {base}/abhishekam.html\n  Storybook: {base}/story.html\n"
+        f"QR codes in these PDFs point to:\n  God cards / album: {base}/abhishekam.html?scan\n  Storybook: {base}/story.html?scan\n"
         f"Regenerate with a different address: python ar-app/tools/build_print.py --base https://your-domain\n")
 
 

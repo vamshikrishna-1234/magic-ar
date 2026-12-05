@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { MindARThree } from 'mindar-image-three';
 import { STORIES } from './content.js';
 import { getTargetSrc } from './targets.js';
-import { startScanTips, $, setStatus, toast } from './ui.js';
+import { openedFromQR, soundOnFirstTap, startScanTips, $, setStatus, toast } from './ui.js';
 
 const TARGET = { name: 'stories', version: '1', images: STORIES.map((s) => s.image) };
 const videos = STORIES.map((s) => {
@@ -97,7 +97,14 @@ function unlockVideos() {
   videos.forEach((v) => { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); });
 }
 
-$('#start').onclick = () => { unlockVideos(); startAR().catch((e) => { console.error(e); setStatus(''); toast(String(e.message || e), 5000); $('#intro').hidden = false; }); };
+const launch = () => startAR().catch((e) => { console.error(e); setStatus(''); toast(String(e.message || e), 5000); $('#intro').hidden = false; });
+$('#start').onclick = () => { unlockVideos(); launch(); };
+// Printed QR → camera opens straight away. Videos play muted until the first tap (phones block sound before a tap).
+if (openedFromQR) {
+  videos.forEach((v) => { v.muted = true; });
+  soundOnFirstTap(() => videos.forEach((v) => { v.muted = false; }));
+  launch();
+}
 $('#pp').onclick = () => { const v = videos[current]; if (!v) return; if (v.paused) v.play(); else v.pause(); playPauseIcon(); };
 $('#replay').onclick = () => { const v = videos[current]; if (!v) return; v.currentTime = 0; v.play(); playPauseIcon(); };
 $('#full').onclick = () => openPlayer(current);
