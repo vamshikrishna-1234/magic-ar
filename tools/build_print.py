@@ -132,8 +132,33 @@ def god_cards(gods, url):
     save_pdf([fronts, backs], "god_cards_A4_duplex.pdf")
 
 
+def album_cover(gods, url):
+    W, H = 2480, 3508
+    im = Image.new("RGB", (W, H), (250, 238, 210))
+    d = ImageDraw.Draw(im)
+    ornate_border(d, (60, 60, W - 61, H - 61), w=18, color=(176, 120, 40))
+    d.text((W / 2, 330), "Divya Darshan", font=font("georgiab.ttf", 190), fill=MAROON, anchor="mm")
+    d.text((W / 2, 520), "A Magic AR Photo Album", font=font("georgiai.ttf", 90), fill=(120, 70, 30), anchor="mm")
+    tw, th = 760, 840
+    for i, g in enumerate(gods[:4]):
+        r, c = divmod(i, 2)
+        t = contain(Image.open(os.path.join(SRC, g["image"])).convert("RGB"), tw, th)
+        x = 440 + c * (tw + 80) + (tw - t.width) // 2
+        y = 680 + r * (th + 70) + (th - t.height) // 2
+        im.paste(t, (x, y))
+        d.rectangle((x - 8, y - 8, x + t.width + 7, y + t.height + 7), outline=(176, 120, 40), width=8)
+    y0 = H - 920
+    d.rounded_rectangle((300, y0, 300 + 600, y0 + 600), radius=30, fill="white")
+    im.paste(qr_img(url, 540), (330, y0 + 30))
+    f = font("arialbd.ttf", 66)
+    for i, t in enumerate(["1. Scan this code once", "2. Point your phone at", "    any God in this album", "3. Abhishekam & blessing!"]):
+        d.text((1000, y0 + 40 + i * 110), t, font=f, fill=DARK)
+    d.text((1000, y0 + 520), "No app needed · Sound on", font=font("arial.ttf", 50), fill=(120, 70, 30))
+    return im
+
+
 def god_album(gods, url):
-    pages = []
+    pages = [album_cover(gods, url)]
     for g in gods:
         W, H = 2480, 3508
         im = Image.new("RGB", (W, H), CREAM)
@@ -148,13 +173,8 @@ def god_album(gods, url):
         d.rectangle((px - 14, 206, px + photo.width + 13, 220 + photo.height + 13), outline=(176, 120, 40), width=14)
         y = 220 + photo.height + 90
         d.text((W / 2, y), g["name"], font=font("georgiab.ttf", 110), fill=MAROON, anchor="mm")
-        q = qr_img(url, 440)
-        im.paste(q, (W - 230 - 440, H - 230 - 440))
-        f = font("arialbd.ttf", 54)
-        lines = ["Scan the QR code,", "then point your phone", "at the photo above", "to watch the Abhishekam."]
-        for i, t in enumerate(lines):
-            d.text((250, H - 640 + i * 78), t, font=f, fill=DARK)
-        d.text((250, H - 290), "No app needed · Sound on", font=font("arial.ttf", 44), fill=(120, 70, 30))
+        d.text((W / 2, H - 420), "Point your phone at the photo to watch the Abhishekam",
+               font=font("ariali.ttf", 54), fill=(120, 70, 30), anchor="mm")
         pages.append(im)
     save_pdf(pages, "god_album_A4.pdf")
 
@@ -217,8 +237,6 @@ def storybook(stories, url):
         for t in wrap(d, "Moral: " + s["moral"], font("georgiai.ttf", 44), W - 220):
             d.text((110, y), t, font=font("georgiai.ttf", 44), fill=(150, 40, 30))
             y += 58
-        q = qr_img(url, 170)
-        im.paste(q, (W - 90 - 170, H - 90 - 170))
         d.text((W / 2, H - 70), f"- {n} -", font=font("arial.ttf", 38), fill=(110, 110, 110), anchor="mm")
         pages.append(im)
 
