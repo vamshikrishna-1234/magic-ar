@@ -1,0 +1,113 @@
+{
+  "_note": "Story text is original. Paintings: Raja Ravi Varma / Ravi Varma Press (public domain). Each line: [text, focusX, focusY, zoom, effect]. focus = point of the painting to look at (0..1 from top-left), zoom 1 = whole painting.",
+  "stories": [
+    {
+      "id": "krishna", "image": "story_krishna.jpg",
+      "title": "The Universe in Krishna's Mouth",
+      "summary": "Little Krishna is caught eating mud. When his mother Yashoda looks into his mouth, she sees something amazing!",
+      "moral": "Love is greater than all the treasures of the universe.",
+      "lines": [
+        ["Long ago, in the village of Gokul, lived a naughty little boy named Krishna, with his loving mother Yashoda.", 0.5, 0.5, 1.0, ""],
+        ["One day, Krishna's friends came running. Mother! Krishna is eating mud!", 0.2, 0.42, 1.8, ""],
+        ["Yashoda was worried. Krishna, open your mouth, she said.", 0.27, 0.33, 2.1, ""],
+        ["Krishna smiled, and opened his tiny mouth.", 0.14, 0.33, 2.5, ""],
+        ["And inside, Yashoda saw the whole universe! The sun, the moon, the stars, rivers, mountains, and all the worlds.", 0.2, 0.35, 1.5, "stars"],
+        ["She understood that her little child was the Lord himself. But Krishna only wanted her love, so she hugged him tight.", 0.22, 0.45, 1.4, "glow"],
+        ["Moral: Love is greater than all the treasures of the universe.", 0.5, 0.5, 1.0, ""]
+      ]
+    },
+    {
+      "id": "dhruva", "image": "story_dhruva.jpg",
+      "title": "Dhruva, the Brave Little Prince",
+      "summary": "Five-year-old Prince Dhruva prays in the forest with all his heart, and Lord Vishnu appears before him.",
+      "moral": "With patience and faith, even a small child can do great things.",
+      "lines": [
+        ["Once there was a five year old prince named Dhruva.", 0.5, 0.5, 1.0, ""],
+        ["One day, his stepmother pushed him away from his father's lap, and said, you cannot sit here.", 0.75, 0.68, 2.0, ""],
+        ["Dhruva was sad, but he did not get angry. His mother told him, pray to Lord Vishnu. He loves everyone.", 0.74, 0.62, 1.6, ""],
+        ["So little Dhruva went into the forest, and prayed with all his heart, through sun, rain and cold.", 0.6, 0.5, 1.25, ""],
+        ["Lord Vishnu was so pleased, that he appeared before him, shining like a thousand suns.", 0.28, 0.25, 1.9, "glow"],
+        ["Vishnu blessed Dhruva, and made him the Pole Star, Dhruva Tara, which shines steady in the sky, even today.", 0.4, 0.15, 1.4, "stars"],
+        ["Moral: With patience and faith, even a small child can do great things.", 0.5, 0.5, 1.0, ""]
+      ]
+    },
+    {
+      "id": "ganga", "image": "story_ganga.jpg",
+      "title": "Ganga Comes to Earth",
+      "summary": "King Bhagiratha prays to bring the river Ganga down from heaven, and Lord Shiva catches her mighty fall in his hair.",
+      "moral": "Never give up. Patience and hard work can bring even heaven down to earth.",
+      "lines": [
+        ["King Bhagiratha wanted to bring the holy river Ganga, from heaven down to the earth, to help his people.", 0.86, 0.66, 1.8, ""],
+        ["He prayed for many, many years, and at last, Ganga agreed to come.", 0.65, 0.4, 1.15, ""],
+        ["But Ganga was so mighty, that her fall would break the earth into pieces!", 0.63, 0.16, 2.0, "water"],
+        ["So Bhagiratha prayed to Lord Shiva for help.", 0.75, 0.6, 1.5, ""],
+        ["Lord Shiva stood tall, and caught the rushing Ganga in his long, flowing hair.", 0.61, 0.55, 2.0, "glow"],
+        ["Gently, the river flowed out from his hair, and spread across the land, giving water to the fields, the animals, and the people.", 0.5, 0.5, 1.0, ""],
+        ["Moral: Never give up. Patience and hard work can bring even heaven down to earth.", 0.5, 0.5, 1.0, ""]
+      ]
+    },
+    {
+      "id": "rama", "image": "story_rama.jpg",
+      "title": "Rama and the Ocean",
+      "summary": "Rama must cross the great ocean to reach Lanka. The sea god Varuna rises from the waves to help.",
+      "moral": "Every helper, big or small, is important.",
+      "lines": [
+        ["Ravana had taken Sita far away, to Lanka, across the great ocean.", 0.5, 0.5, 1.0, ""],
+        ["Rama and his army reached the shore. But how could they cross the sea?", 0.35, 0.6, 1.3, ""],
+        ["For three days, Rama prayed to Varuna, the god of the ocean. But the sea did not answer.", 0.2, 0.4, 1.8, ""],
+        ["Then Rama lifted his mighty bow, and the waves began to tremble!", 0.22, 0.42, 2.2, ""],
+        ["Varuna rose from the water with folded hands, and said: Lord, build a bridge, and I will hold the stones up for you.", 0.76, 0.38, 2.0, "glow"],
+        ["The monkeys wrote Rama's name on the rocks, and the rocks floated! Even a tiny squirrel helped, by carrying sand.", 0.5, 0.78, 1.4, ""],
+        ["Moral: Every helper, big or small, is important.", 0.5, 0.5, 1.0, ""]
+      ]
+    },
+    {
+      "id": "hanuman", "image": "story_hanuman.jpg",
+      "title": "Hanuman Lifts the Mountain",
+      "summary": "Lakshmana is badly hurt. Only a magic herb can save him, so Hanuman flies to the Himalayas before sunrise.",
+      "moral": "When someone needs help, do your very best, and do it quickly.",
+      "lines": [
+        ["In the great battle, Lakshmana was badly hurt, and fell unconscious.", 0.5, 0.5, 1.0, ""],
+        ["The wise doctor said, only the Sanjeevani herb from the Himalayas can save him, and it must come before sunrise!", 0.42, 0.5, 1.2, ""],
+        ["Hanuman flew across the sky, faster than the wind.", 0.38, 0.3, 1.8, ""],
+        ["But on the mountain, there were so many plants. Which one was Sanjeevani?", 0.16, 0.1, 2.3, ""],
+        ["Hanuman did not waste a moment. He lifted the whole mountain, and flew back!", 0.27, 0.2, 1.5, "glow"],
+        ["Lakshmana was saved, and everyone cheered for brave Hanuman.", 0.5, 0.5, 1.0, ""],
+        ["Moral: When someone needs help, do your very best, and do it quickly.", 0.5, 0.5, 1.0, ""]
+      ]
+    },
+    {
+      "id": "markandeya", "image": "story_markandeya.jpg",
+      "title": "Markandeya and the Lord of Time",
+      "summary": "Young Markandeya holds on to Lord Shiva with complete faith, and Shiva protects him from Yama.",
+      "moral": "True devotion and courage can overcome any fear.",
+      "lines": [
+        ["Young Markandeya was a great devotee of Lord Shiva.", 0.22, 0.55, 1.8, ""],
+        ["It was written, that he would live only until the age of sixteen.", 0.35, 0.5, 1.3, ""],
+        ["On his sixteenth birthday, Yama, the lord of death, came riding on his buffalo.", 0.72, 0.45, 1.8, ""],
+        ["Markandeya hugged the Shiva lingam, and kept praying, Om Namah Shivaya.", 0.22, 0.55, 2.2, ""],
+        ["Suddenly, Lord Shiva appeared, shining and powerful, and stopped Yama.", 0.45, 0.18, 1.8, "glow"],
+        ["Shiva blessed Markandeya, to stay sixteen forever.", 0.5, 0.5, 1.0, ""],
+        ["Moral: True devotion and courage can overcome any fear.", 0.5, 0.5, 1.0, ""]
+      ]
+    }
+  ],
+  "gods": [
+    {
+      "id": "lakshmi", "image": "god_lakshmi.jpg", "name": "Goddess Lakshmi", "head": [0.5, 0.075], "width": 0.07,
+      "blessing": "Tathastu! Goddess Lakshmi blesses you and your family with wealth, prosperity and happiness."
+    },
+    {
+      "id": "saraswati", "image": "god_saraswati.jpg", "name": "Goddess Saraswati", "head": [0.385, 0.17], "width": 0.05,
+      "blessing": "Tathastu! Goddess Saraswati blesses you with wisdom, knowledge and success in your studies."
+    },
+    {
+      "id": "ganesha", "image": "god_ganesha.jpg", "name": "Lord Ganesha", "head": [0.51, 0.215], "width": 0.06,
+      "blessing": "Tathastu! Lord Ganesha removes all obstacles and blesses your new beginnings."
+    },
+    {
+      "id": "shiva", "image": "god_shiva.jpg", "name": "Lord Shiva and Parvati", "head": [0.55, 0.1], "width": 0.05,
+      "blessing": "Tathastu! Lord Shiva and Goddess Parvati bless you with peace, strength and a happy family."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Blessing Keychain</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/",
+      "mindar-image-three": "./vendor/mindar/mindar-image-three.prod.js",
+      "mindar-image": "./vendor/mindar/mindar-image.prod.js"
+  } }
+  </script>
+</head>
+<body>
+  <div id="ar"></div>
+  <a class="btn small back" href="index.html">← Home</a>
+
+  <section id="intro" class="panel intro">
+    <h1>🪔 Blessing Keychain</h1>
+    <p>Starting something new? Scan your keychain and receive a blessing.</p>
+    <label class="note" for="intent">What are you starting today? (optional)</label>
+    <input id="intent" type="text" maxlength="60" placeholder="e.g. New shop opening, exam, new job">
+    <button id="start" class="btn primary block">🙏 Scan my keychain</button>
+    <button id="preview" class="btn block">👁️ Preview without camera</button>
+    <p id="model-note" class="note"></p>
+  </section>
+
+  <div id="status" hidden></div>
+  <div id="scan-hint" class="hint" hidden>
+    <div class="frame"></div>
+    Hold your keychain in front of the camera
+  </div>
+
+  <div id="blessing-card" class="bless-card" hidden>
+    <button id="close-card" class="x" aria-label="Close">×</button>
+    <div class="title">🙏 Shubh Aarambh</div>
+    <div class="msg"></div>
+    <div class="intent"></div>
+    <div class="count"></div>
+  </div>
+
+  <div id="hud" class="hud" hidden>
+    <button id="again" class="btn">🔁 Bless again</button>
+    <button id="flip" class="btn">↕ Flip</button>
+  </div>
+
+  <script type="module" src="js/blessing.js"></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1a2350">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Magic Storybook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/",
+      "mindar-image-three": "./vendor/mindar/mindar-image-three.prod.js",
+      "mindar-image": "./vendor/mindar/mindar-image.prod.js"
+  } }
+  </script>
+</head>
+<body>
+  <div id="ar"></div>
+  <a class="btn small back" href="index.html">← Home</a>
+
+  <section id="intro" class="panel intro">
+    <h1>📖 Magic Storybook</h1>
+    <p>Point your phone at any picture in the book. The picture comes alive and tells you its story!</p>
+    <button id="start" class="btn primary block">📷 Start reading</button>
+    <p class="note">Turn your sound on 🔊. No app needed.</p>
+    <details>
+      <summary class="note">No book with you? Watch the stories here</summary>
+      <div id="preview-list" class="story-list"></div>
+    </details>
+  </section>
+
+  <div id="status" hidden></div>
+  <div id="scan-hint" class="hint" hidden>
+    <div class="frame tall"></div>
+    Point at a picture in the book
+  </div>
+
+  <div id="story-bar" class="hud" hidden>
+    <div id="story-title" class="story-title"></div>
+    <button id="pp" class="btn">⏸</button>
+    <button id="replay" class="btn">⟲</button>
+    <button id="full" class="btn">⛶ Full screen</button>
+  </div>
+
+  <script type="module" src="js/story.js"></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>

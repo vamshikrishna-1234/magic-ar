@@ -1,0 +1,32 @@
+{
+ "krishna": {
+  "duration": 63.85,
+  "width": 720,
+  "height": 888
+ },
+ "dhruva": {
+  "duration": 64.52,
+  "width": 720,
+  "height": 1038
+ },
+ "ganga": {
+  "duration": 58.74,
+  "width": 720,
+  "height": 990
+ },
+ "rama": {
+  "duration": 60.12,
+  "width": 720,
+  "height": 994
+ },
+ "hanuman": {
+  "duration": 55.55,
+  "width": 720,
+  "height": 1046
+ },
+ "markandeya": {
+  "duration": 48.98,
+  "width": 720,
+  "height": 984
+ }
+}

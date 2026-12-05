@@ -1,0 +1,5 @@
+# private key for the local dev HTTPS server: never commit
+certs/
+node_modules/
+__pycache__/
+*.pyc

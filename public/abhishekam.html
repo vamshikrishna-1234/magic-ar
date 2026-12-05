@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#5a0d14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Divya Abhishekam</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/",
+      "mindar-image-three": "./vendor/mindar/mindar-image-three.prod.js",
+      "mindar-image": "./vendor/mindar/mindar-image.prod.js"
+  } }
+  </script>
+</head>
+<body class="temple">
+  <div id="ar"></div>
+  <a class="btn small back" href="index.html">← Home</a>
+
+  <section id="intro" class="panel intro">
+    <div class="om">ॐ</div>
+    <h1>Divya Abhishekam</h1>
+    <p>Point your phone at the God's photo on your card or album. Watch the abhishekam happen, then receive the blessing.</p>
+    <button id="start" class="btn primary block">🙏 Start darshan</button>
+    <p class="note">Turn your sound on 🔊. No app needed.</p>
+    <details>
+      <summary class="note">No card with you? Preview here</summary>
+      <div id="preview-list" class="row"></div>
+    </details>
+  </section>
+
+  <div id="status" hidden></div>
+  <div id="scan-hint" class="hint" hidden>
+    <div class="frame tall"></div>
+    Point at the God's photo
+  </div>
+
+  <div class="stage-bar">
+    <div id="title" class="stage-title"></div>
+    <div id="stage" class="stage-pill" hidden></div>
+    <div class="progress"><div id="progress"></div></div>
+  </div>
+
+  <div id="done-card" class="bless-card" hidden>
+    <button id="close-done" class="x" aria-label="Close">×</button>
+    <div class="title">🙏 Tathastu</div>
+    <div class="name intent"></div>
+    <div class="msg"></div>
+  </div>
+
+  <div id="hud" class="hud" hidden>
+    <button id="again" class="btn">🔁 Again</button>
+    <button id="skip" class="btn">⏭ Blessing</button>
+    <button id="mute" class="btn">🔊</button>
+  </div>
+
+  <script type="module" src="js/abhishekam.js"></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>

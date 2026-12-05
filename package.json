@@ -1,0 +1,11 @@
+{
+  "name": "magic-ar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WebAR app: life-size speech in your room, blessing keychain, 3D textbook",
+  "type": "module",
+  "scripts": {
+    "start": "node server/serve.mjs",
+    "targets": "python tools/make_targets.py"
+  }
+}
