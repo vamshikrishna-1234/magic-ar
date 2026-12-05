@@ -190,3 +190,4 @@ body.temple { background: radial-gradient(circle at 50% 30%, #4a0c14, #160307 70
 .offline-box .bar > div { height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
 h3.section { margin: 26px 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .scan-tip { margin: 12px auto 0; max-width: 300px; background: rgba(0,0,0,0.7); padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4; }
+.sound-chip { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 80; }

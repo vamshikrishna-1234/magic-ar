@@ -176,3 +176,25 @@ export function startScanTips() {
     tip.hidden = Date.now() - since < 6000;
   }, 1000);
 }
+
+/** True when the page was opened from a printed QR code (link ends in ?scan): start the camera without a tap. */
+export const openedFromQR = new URLSearchParams(location.search).has('scan');
+
+/**
+ * Phones only allow sound after the user taps. Shows a "Tap for sound" button and calls onTap on the first tap anywhere.
+ * (touchend/click are the events iPhone accepts for unlocking audio.)
+ */
+export function soundOnFirstTap(onTap) {
+  const chip = document.createElement('button');
+  chip.className = 'btn small primary sound-chip';
+  chip.textContent = '🔊 Tap for sound';
+  document.body.appendChild(chip);
+  const go = () => {
+    document.removeEventListener('touchend', go, true);
+    document.removeEventListener('click', go, true);
+    chip.remove();
+    onTap();
+  };
+  document.addEventListener('touchend', go, true);
+  document.addEventListener('click', go, true);
+}
