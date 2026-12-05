@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Speech at Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <video id="camera" muted playsinline autoplay></video>
+
+  <!-- everything in #overlay stays visible inside the WebXR AR session -->
+  <div id="overlay">
+    <a class="btn small back" href="index.html">← Home</a>
+
+    <section id="intro" class="panel intro">
+      <h1>🎤 Speech at Home</h1>
+      <p>A leader stands in your room, life-size, and gives a speech.</p>
+
+      <b>1. Choose the video</b>
+      <div class="row">
+        <button class="btn small" data-src="saved" hidden>🎬 Saved speech</button>
+        <button class="btn small" data-src="demo">🧍 Demo speaker</button>
+        <button class="btn small" data-src="file" hidden>📁</button>
+        <label class="btn small file">📁 Choose video…<input id="file" type="file" accept="video/*"></label>
+      </div>
+      <div id="key-options" hidden>
+        <div class="row">
+          <label><input id="key-on" type="checkbox"> Remove green-screen background</label>
+          <input id="key-color" type="color" value="#00ff00" title="Background colour to remove">
+        </div>
+        <p class="note">Record the speech in front of a plain green (or blue) screen, standing, full body.</p>
+      </div>
+
+      <b>2. Start</b>
+      <button id="start-xr" class="btn primary block" hidden>📍 AR mode: place on the floor</button>
+      <button id="start-cam" class="btn block">📷 Camera mode</button>
+      <p id="xr-note" class="note"></p>
+    </section>
+
+    <div id="xr-hint" class="hint" hidden></div>
+
+    <div id="hud" class="hud" hidden>
+      <button id="play" class="btn">⏯</button>
+      <button id="restart" class="btn">⟲</button>
+      <button id="smaller" class="btn">−</button>
+      <button id="bigger" class="btn">＋</button>
+      <button id="rotate" class="btn">↻</button>
+      <button id="move" class="btn">📍 Move</button>
+      <button id="gyro" class="btn" hidden>🧭 Lock</button>
+      <button id="exit" class="btn">✕</button>
+      <div id="key-row" class="row" style="width:100%;max-width:420px;margin:0" hidden>
+        <span class="note">Green removal</span>
+        <input id="key-sim" type="range" min="0.05" max="0.6" step="0.01">
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/speech.js"></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>

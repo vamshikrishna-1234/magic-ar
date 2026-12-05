@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  <title>Compile Scan Data</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "mindar-image": "../vendor/mindar/mindar-image.prod.js"
+  } }
+  </script>
+</head>
+<body>
+  <main class="home">
+    <a href="../index.html">← Home</a>
+    <h1>🛠️ Compile scan data</h1>
+    <p class="sub">After you replace an image in <code>public/targets/</code>, rebuild its <code>.mind</code> file here.
+      Without a <code>.mind</code> file the app compiles on the phone the first time (slower).</p>
+    <div id="jobs"></div>
+    <pre id="log" class="note" style="white-space:pre-wrap"></pre>
+  </main>
+  <script type="module">
+    import { CONFIG } from '../js/config.js';
+    import { GODS, STORIES } from '../js/content.js';
+    import { Compiler } from 'mindar-image';
+
+    const log = (m) => { document.getElementById('log').textContent += m + '\n'; };
+    const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('missing ' + src)); i.src = '../' + src; });
+
+    async function compile(target) {
+      log(`Compiling ${target.name} (${target.images.length} image(s))…`);
+      const imgs = await Promise.all(target.images.map(load));
+      const c = new Compiler();
+      let last = -10;
+      await c.compileImageTargets(imgs, (p) => { if (p - last >= 10) { last = p; log(`  ${target.name}: ${Math.round(p)}%`); } });
+      const data = c.exportData();
+      // Save straight into public/targets via the local server (only works from localhost)...
+      const r = await fetch(`/api/save-target?name=${encodeURIComponent(target.name)}`, { method: 'POST', body: data }).catch(() => null);
+      if (r && r.ok) log(`✔ Saved targets/${target.name}.mind (${data.byteLength} bytes)`);
+      else { // ...otherwise download it
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([data]));
+        a.download = `${target.name}.mind`;
+        a.click();
+        log(`✔ Downloaded ${target.name}.mind, copy it into public/targets/`);
+      }
+    }
+
+    const targets = [
+      { name: 'gods', version: '1', images: GODS.map((g) => g.image) },
+      { name: 'stories', version: '1', images: STORIES.map((s) => s.image) },
+      CONFIG.blessing.target, CONFIG.book.target,
+    ];
+    const jobs = document.getElementById('jobs');
+    targets.forEach((t) => {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.style.margin = '4px';
+      b.textContent = `Compile "${t.name}"`;
+      b.onclick = () => compile(t).catch((e) => log('✘ ' + e.message));
+      jobs.appendChild(b);
+    });
+    const all = document.createElement('button');
+    all.className = 'btn primary';
+    all.id = 'compile-all';
+    all.style.margin = '4px';
+    all.textContent = 'Compile all';
+    all.onclick = async () => { for (const t of targets) await compile(t).catch((e) => log('✘ ' + e.message)); log('DONE'); };
+    jobs.appendChild(all);
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5a0d14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Magic AR</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="temple">
+  <main class="home">
+    <div id="insecure" class="warn" hidden>
+      Camera and AR need a secure <b>https://</b> link. Open the https link printed by the server, or scan the QR code below.
+    </div>
+    <div class="om">ॐ</div>
+    <h1 style="text-align:center">Magic AR</h1>
+    <p class="sub" style="text-align:center">Scan. Watch it come alive. No app needed.</p>
+
+    <div class="cards">
+      <a class="card hero" href="abhishekam.html">
+        <div class="icon">🙏</div>
+        <div>
+          <h2>Divya Abhishekam <span class="badge">CARD · ALBUM</span></h2>
+          <p>Scan the God photo: milk, honey, turmeric and flowers pour over the deity, then aarti and blessings.</p>
+        </div>
+      </a>
+      <a class="card hero" href="story.html">
+        <div class="icon">📖</div>
+        <div>
+          <h2>Magic Storybook <span class="badge">BOOK</span></h2>
+          <p>Scan any picture in the storybook and it tells its story with voice and video.</p>
+        </div>
+      </a>
+    </div>
+
+    <h3 class="section">More experiences</h3>
+    <div class="cards">
+      <a class="card" href="blessing.html"><div class="icon">🪔</div><div><h2>Blessing Keychain</h2><p>Scan before starting new work; a 3D deity blesses you.</p></div></a>
+      <a class="card" href="book.html"><div class="icon">🔬</div><div><h2>3D Science Book</h2><p>Solar system, molecule and volcano pop out of the page.</p></div></a>
+      <a class="card" href="speech.html"><div class="icon">🎤</div><div><h2>Speech at Home</h2><p>A leader appears life-size in your room.</p></div></a>
+    </div>
+
+    <div class="offline-box">
+      <b>📲 Use it as an app, even without internet</b>
+      <p class="note" id="offline-msg">Install it on your phone and save everything for offline use (about 45 MB).</p>
+      <div class="row">
+        <button id="install" class="btn primary" hidden>⬇ Install app</button>
+        <button id="save" class="btn">💾 Save for offline</button>
+      </div>
+      <p id="ios-tip" class="note" hidden>iPhone: tap <b>Share</b> ⎙ then <b>Add to Home Screen</b>.</p>
+      <div class="bar" hidden><div></div></div>
+    </div>
+
+    <div id="qr" class="qr" hidden>
+      <div id="qr-img"></div>
+      <div>
+        <b>Open on your phone</b><br>
+        <span class="note">Scan with the phone camera (same Wi-Fi). Accept the certificate warning once.</span><br>
+        <code id="qr-url"></code>
+      </div>
+    </div>
+
+    <p class="foot">
+      🖨️ <a href="targets.html">Scan images to print or show on screen</a> ·
+      🛠️ <a href="tools/compile.html">Rebuild scan data</a>
+    </p>
+  </main>
+
+  <script src="vendor/qrcode/qrcode.min.js"></script>
+  <script src="js/pwa.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    if (!window.isSecureContext) $('#insecure').hidden = false;
+    const MA = window.MagicAR;
+
+    // install
+    const showInstall = () => { $('#install').hidden = !MA.canInstall() || MA.isInstalled(); };
+    document.addEventListener('magicar-installable', showInstall);
+    showInstall();
+    if (MA.isIOS() && !MA.isInstalled()) $('#ios-tip').hidden = false;
+    $('#install').onclick = async () => { if (await MA.install()) $('#install').hidden = true; };
+
+    // offline download
+    MA.offlineReady().then((ok) => { if (ok) { $('#offline-msg').textContent = '✅ Saved. Works without internet.'; $('#save').textContent = '🔄 Update offline files'; } });
+    $('#save').onclick = async () => {
+      const bar = $('.offline-box .bar');
+      bar.hidden = false;
+      $('#save').disabled = true;
+      try {
+        const r = await MA.saveOffline((bytes, total, done) => {
+          bar.firstElementChild.style.width = `${(done / total) * 100}%`;
+          $('#offline-msg').textContent = `Saving… ${done}/${total} files`;
+        });
+        $('#offline-msg').textContent = `✅ Saved ${r.files} files. Works without internet.`;
+      } catch (e) {
+        $('#offline-msg').textContent = '⚠️ ' + e.message;
+      }
+      $('#save').disabled = false;
+    };
+
+    // laptop: QR code to open on the phone
+    if (!matchMedia('(pointer: coarse)').matches) {
+      fetch('/api/info').then((r) => r.json()).then((info) => {
+        const url = info.urls.find((u) => u.startsWith('https://') && !u.includes('localhost'));
+        if (!url || !window.qrcode) return;
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        $('#qr-img').innerHTML = qr.createImgTag(5, 0);
+        $('#qr-url').textContent = url;
+        $('#qr').hidden = false;
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>3D Book</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/",
+      "mindar-image-three": "./vendor/mindar/mindar-image-three.prod.js",
+      "mindar-image": "./vendor/mindar/mindar-image.prod.js"
+  } }
+  </script>
+</head>
+<body>
+  <div id="ar"></div>
+  <a class="btn small back" href="index.html">← Home</a>
+
+  <section id="intro" class="panel intro">
+    <h1>📚 3D Book</h1>
+    <p>Point the camera at a picture in your book and it jumps out in 3D.</p>
+    <button id="start" class="btn primary block">📷 Scan my book</button>
+    <p class="note">No book page handy? <a href="targets.html">Open the sample pages</a> on another screen, or preview the models:</p>
+    <div id="preview-list" class="row"></div>
+  </section>
+
+  <div id="status" hidden></div>
+  <div id="scan-hint" class="hint" hidden>
+    <div class="frame"></div>
+    Point at a picture in your book
+  </div>
+
+  <div id="info-card" class="info-card" hidden>
+    <h2></h2>
+    <p></p>
+    <div class="row" style="margin:0">
+      <button id="read" class="btn small">🔊 Read to me</button>
+      <button id="view3d" class="btn small primary">🔍 Explore in 3D</button>
+    </div>
+  </div>
+
+  <div id="hud" class="hud" hidden>
+    <button id="flip" class="btn">↕ Flip</button>
+  </div>
+
+  <script type="module" src="js/book.js"></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>
