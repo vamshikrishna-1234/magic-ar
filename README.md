@@ -8,6 +8,7 @@ Scan a printed product with your phone and it comes alive. **No app to install**
 |---|---|---|
 | 🙏 **Divya Abhishekam** | ₹25 God card, photo album page, poster (`print/god_cards_A4_duplex.pdf`, `print/god_album_A4.pdf`) | A copper kalash pours onto the God's head on the photo: water, milk, curd, honey, turmeric, sandalwood. A flower shower and a Mangala aarti follow. Then the photo rises out of the card with golden rays, a "Tathastu" title and a spoken blessing. |
 | 📖 **Magic Storybook** | A5 storybook (`print/storybook_A5.pdf`) | Each picture turns into a narrated video right on the page: zooms, subtitles and a tanpura background. A different story plays for each page. |
+| 🛕 **Ghar Darshan** (markerless) | Nothing: just the link, e.g. shared on WhatsApp (`darshan.html?god=ganesha`) | The God stands in your room on a small altar and the same abhishekam and blessing happen there. Android Chrome: finds the floor or a table and stays fixed (WebXR). iPhone and others: over the camera view, held in place by the gyro. |
 | 🪔 Blessing Keychain | `public/targets/keychain.png` | A 3D deity rises and blesses. |
 | 🔬 3D Science Book | `public/targets/book_*.png` | Solar system, water molecule and volcano in 3D. |
 | 🎤 Speech at Home | (any video) | A life-size person in your room. |
