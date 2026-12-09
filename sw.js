@@ -1,6 +1,6 @@
 // Service worker: makes the app work offline once installed / saved.
 // VERSION is rewritten by tools/build_offline.py whenever app files change.
-const VERSION = '76de026732';
+const VERSION = '0be7a63ad8';
 const CORE = `magic-ar-core-${VERSION}`;
 const MEDIA = 'magic-ar-media';     // story videos + blessing audio (kept across app updates)
 const MEDIA_RE = /\.(mp4|webm|m4a|mp3|wav)$/i;

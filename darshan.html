@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#5a0d14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Ghar Darshan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+  } }
+  </script>
+</head>
+<body class="temple">
+  <video id="camera" muted playsinline autoplay></video>
+
+  <!-- everything in #overlay stays visible inside the WebXR AR session -->
+  <div id="overlay">
+    <a class="btn small back" href="index.html">← Home</a>
+
+    <section id="intro" class="panel intro">
+      <div class="om">ॐ</div>
+      <h1>Ghar Darshan</h1>
+      <p>The God comes to your home. No card, no photo, no QR code: the deity appears in your room, the abhishekam happens there, and you receive the blessing.</p>
+      <b>Choose the God</b>
+      <div id="god-list" class="row"></div>
+      <button id="start-xr" class="btn primary block" hidden>📍 Place in my room</button>
+      <button id="start-cam" class="btn block">📷 Start darshan</button>
+      <p id="xr-note" class="note"></p>
+      <button id="share" class="btn small">📤 Send this darshan on WhatsApp</button>
+      <p class="note">Turn your sound on 🔊. No app needed.</p>
+    </section>
+
+    <div id="xr-hint" class="hint" hidden></div>
+
+    <div class="stage-bar">
+      <div id="title" class="stage-title"></div>
+      <div id="stage" class="stage-pill" hidden></div>
+      <div class="progress"><div id="progress"></div></div>
+    </div>
+
+    <div id="done-card" class="bless-card" hidden>
+      <button id="close-done" class="x" aria-label="Close">×</button>
+      <div class="title">🙏 Tathastu</div>
+      <div class="name intent"></div>
+      <div class="msg"></div>
+    </div>
+
+    <div id="hud" class="hud" hidden>
+      <button id="again" class="btn">🔁 Again</button>
+      <button id="skip" class="btn">⏭ Blessing</button>
+      <button id="smaller" class="btn">−</button>
+      <button id="bigger" class="btn">＋</button>
+      <button id="move" class="btn" hidden>📍 Move</button>
+      <button id="gyro" class="btn" hidden>🧭 Lock</button>
+      <button id="mute" class="btn">🔊</button>
+      <button id="exit" class="btn">✕</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/darshan.js"></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>

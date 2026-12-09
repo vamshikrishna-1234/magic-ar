@@ -1,10 +1,11 @@
 {
- "version": "76de026732",
+ "version": "0be7a63ad8",
  "core": [
   "abhishekam.html",
   "blessing.html",
   "book.html",
   "css/style.css",
+  "darshan.html",
   "gods/ganesha.jpg",
   "gods/lakshmi.jpg",
   "gods/saraswati.jpg",
@@ -20,6 +21,7 @@
   "js/book.js",
   "js/config.js",
   "js/content.js",
+  "js/darshan.js",
   "js/models.js",
   "js/pwa.js",
   "js/speech.js",
